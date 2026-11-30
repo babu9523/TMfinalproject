@@ -5,7 +5,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
 
-        features = "src/test/resources/Features/cart.feature",
+        features = "src/test/resources/Features/checkout.feature",
         glue = {"stepDefinition", "hooks"},
 //        tags = "@login",
         plugin = {"pretty", "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
