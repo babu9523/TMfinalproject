@@ -7,7 +7,7 @@ Feature: Cart Page Functionality
 
     Given user is on the cart page with item "<item>"
     When The item "<item>" should be displayed in the cart
-      Then user should be navigated to the checkout page
+      Then the user should be navigated to the checkout page
     Examples:
       | item  |
       | Onion |

@@ -23,7 +23,7 @@ public class cartpage {
         String actual = driverfactory.getDriver().findElement(By.xpath("//a[contains(@class,'product-name') and normalize-space()='" + item + "']")).getText();
 
 
-                //findElement(By.xpath("//a[normalize-space()='" + item + "']")).getText();
+        //findElement(By.xpath("//a[normalize-space()='" + item + "']")).getText();
 
         String expected = item;
 
@@ -39,14 +39,17 @@ public class cartpage {
         WebDriverWait wait = new WebDriverWait(driverfactory.getDriver(), Duration.ofSeconds(10));
 
 
-       WebElement checkout= driverfactory.getDriver().findElement(By.xpath(" //button[contains(normalize-space(), 'Proceed To Checkout')]"));
+        WebElement checkout = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(normalize-space(), 'Proceed To Checkout')]")));
+//          driverfactory.getDriver().findElement(By.xpath(" //button[contains(normalize-space(), 'Proceed To Checkout')]"));
         JavascriptExecutor js = (JavascriptExecutor) driverfactory.getDriver();
         js.executeScript("arguments[0].scrollIntoView({block:'center', inline:'nearest'})", checkout);
         wait.until(ExpectedConditions.elementToBeClickable(checkout));
-        Thread.sleep(4000);
+
         checkout.click();
         Thread.sleep(4000);
-       // wait.until(ExpectedConditions.urlContains("/checkout"));
+
+        wait.until(ExpectedConditions.urlContains("/checkout"));
+        Thread.sleep(4000);
 
 
     }
